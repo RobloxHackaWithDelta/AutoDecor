@@ -1,0 +1,21 @@
+name: Build NEBULA Decorator
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Android ARM64 Geode mod
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          platform: android64
+          sdk: latest
+      - name: Upload .geode artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nebula-decorator-android64
+          path: '**/*.geode'
+          if-no-files-found: error
